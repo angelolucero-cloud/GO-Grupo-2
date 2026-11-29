@@ -1,0 +1,2 @@
+﻿Solver,Versión_PuLP,Conclusión,Costo_plan_CLP,Objetivo_registro_CLP,Cota_inferior_CLP,Brecha_porcentaje_sobre_cota,Tiempo_transcurrido_s
+CBC,2.9.0,Solución encontrada; límite de tiempo; optimalidad no demostrada,949331495.934075,949331496.85803533,942052118.93099999,0.77271498898549851,120.10036435699999

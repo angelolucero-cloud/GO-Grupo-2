@@ -1,0 +1,17 @@
+{
+  "semana_focal": 12,
+  "fecha_inicio": "2026-12-14",
+  "plan_origen": "MIP base verificado",
+  "costo_plan_base_CLP": 949331495.934075,
+  "sha256_solucion_base": "7dc989af1566ec85d36ffd2821ae8f16f8a5605fea3c6017a795a086d0935d9f",
+  "cantidad_sku_con_produccion": 9,
+  "cantidades": "Cajas continuas sin redondeo a enteros",
+  "produccion_bruta": "Antes de descontar merma",
+  "produccion_vendible": "Produccion bruta multiplicada por rendimiento",
+  "preparacion_envasado": {
+    "L1_h_por_sku_activo": 1.9,
+    "L2_h_por_sku_activo": 2.5,
+    "L2_desglose": "1.9 h CIP mas 0.6 h de provision por formato"
+  },
+  "alcance": "Planificacion semanal verificada; secuenciacion y horarios pendientes de validacion"
+}
