@@ -72,23 +72,56 @@ conversión del sobrellenado.
 
 ## 4. Entorno computacional
 
-El modelo fue desarrollado en Python mediante
-Google Colab y Jupyter Notebook.
+El modelo fue desarrollado en Python mediante Google Colab
+y Jupyter Notebook.
 
-Las principales herramientas utilizadas son:
+### Versiones registradas
 
-| Herramienta | Aplicación |
+| Herramienta | Versión |
 |---|---|
-| Python | Implementación del modelo. |
-| Pandas | Procesamiento de datos y resultados. |
-| NumPy | Cálculos y verificaciones numéricas. |
-| SciPy | Determinación de cuantiles estadísticos. |
-| PuLP | Formulación del modelo MIP. |
-| CBC | Solver de optimización matemática. |
-| Matplotlib | Visualización de resultados. |
+| Python | 3.13.18 |
+| PuLP | 2.9.0 |
+| CBC | 2.10.3 |
+| Pandas | 2.2.3 |
+| NumPy | 2.4.6 |
+| Matplotlib | 3.10.0 |
 
-El notebook incorpora el registro de versiones de las
-bibliotecas utilizadas y la configuración de ejecución.
+### Instalación de dependencias
+
+Desde la carpeta Entrega 2:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+El archivo requirements.txt especifica las versiones registradas
+de las bibliotecas principales e incorpora las dependencias
+necesarias para la ejecución local.
+
+### Semillas y configuración del solver
+
+| Parámetro | Valor |
+|---|---|
+| Semilla Python | 2026 |
+| Semilla NumPy | 2026 |
+| randomSeed CBC | 2026 |
+| randomCbcSeed CBC | 2026 |
+| Tiempo límite por corrida | 120 segundos |
+| Brecha relativa objetivo | 0,001 (0,1 %) |
+| Hilos | 1 |
+
+La configuración central se encuentra definida en el diccionario
+CONFIG_RESOLUCION del notebook y se aplica al modelo base,
+al experimento de fin de horizonte y a los escenarios de
+sensibilidad.
+
+Las dos corridas auxiliares de reparación LPL utilizan
+el mismo límite de tiempo, brecha e hilos, pero no reciben
+explícitamente las opciones de semilla de CBC.
+
+Las semillas favorecen la reproducibilidad, aunque el límite
+de tiempo puede generar diferencias entre soluciones factibles
+obtenidas en equipos distintos.
 
 ---
 
