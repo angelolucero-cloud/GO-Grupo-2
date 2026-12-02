@@ -66,7 +66,11 @@ def main():
                         help='Verifica rutas y prepara el notebook sin resolver el modelo.')
     parser.add_argument('--notebook', type=Path, help='Ruta alternativa del notebook original.')
     args = parser.parse_args()
-    rutas = [args.notebook.resolve()] if args.notebook else sorted(ENTREGA.rglob(NOMBRE))
+    rutas = (
+    [args.notebook.resolve()]
+    if args.notebook
+    else [ENTREGA / "Parte A, B y C" / NOMBRE]
+)
     if len(rutas) != 1 or not rutas[0].is_file():
         raise RuntimeError(f'Se requiere un único notebook. Encontrados: {rutas}. '
                            'Usar --notebook para indicar la versión correcta.')
