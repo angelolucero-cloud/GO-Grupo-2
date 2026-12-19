@@ -4,7 +4,7 @@ This deliverable converts the frozen Week 12 production plan from Deliverable 2 
 
 ## How to run
 
-1. Open [Entrega_3_Secuenciamiento.ipynb](Entrega_3_Secuenciamiento.ipynb) in Google Colab.
+1. Open [Entrega_3_Secuenciamiento.ipynb]([Entrega_3_Secuenciamiento.ipynb](https://github.com/angelolucero-cloud/GO-Grupo-2/blob/main/Entrega%203/Entrega_3_Secuenciamiento%20(2).ipynb)) in Google Colab.
 2. Use a fresh runtime and select **Run all**. The notebook loads its inputs from a fixed GitHub revision. No manual CSV upload is required.
 3. Allow about 15 minutes for the three optimization runs. The final cells check scheduled quantities, due dates, shift limits, setup times, and syrup availability by family.
 
