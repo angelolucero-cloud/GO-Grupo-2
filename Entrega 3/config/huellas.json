@@ -1,0 +1,12 @@
+{
+  "maestro_sku.csv": "23fa78966c5db09a8cf3c69949c3d38664a3e472fb48e1f16e81b20568d18cbf",
+  "demanda_semanal.csv": "449ca7aaa5c64e3958e38b11c023ad22588c1e422bf0ee129c8794f8591d9f8e",
+  "calidad_llenado.csv": "8727bc61bcd80cdf5a748abc6b265f636c9a593c2e9dfac31d1a599a6564a469",
+  "calidad_atributos.csv": "7fc1587bbc5a4ff2e9033ae314850096b7ef9587a77660ed9c4874940875c3f5",
+  "especificaciones_calidad.csv": "1e4a9f746f401e55a5bf1288dd8e68d71478ce63414694483151c2af491d90df",
+  "inventario_inicial.csv": "322bab95e66145ba685a9660ac606ea8930870a4e486ce29580770bd6e84373b",
+  "capacidad_horizonte.csv": "3085e32cfdfecbeaf5c343aba481fa752d9a7eb09c7e1768235a9ded3f7ada34",
+  "setups_cip.csv": "22eedfc8ac5d918d5117119d4193a6231a1a8e9514d0a9cf620288a4630bab21",
+  "compromisos_semana_focal.csv": "c973af5a19f588192c4f4869b4e132f60bc0dab8b06f0cef0337e0d35dc4629b",
+  "modelo_entrega_2": "0bc74bcb75148a17e0ab8b0f25f905156e2b9d5bcf5c0f8f7be52795b11d02ec"
+}
