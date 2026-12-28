@@ -1,173 +1,177 @@
-# GO-Grupo-2
+# Bebidas del Maipo S.A. · Caso integrador, Grupo 2
 
-## Caso Integrador: Bebidas del Maipo S.A.
+Gestión de Producción de Bienes y Servicios · Ingeniería Civil Industrial · Universidad de Santiago de Chile
 
-**Asignatura:** Gestión de Producción de Bienes y Servicios  
-**Universidad:** Universidad de Santiago de Chile  
-**Grupo:** 2
+**Integrantes:** Catalina Armijo, Valentina Benítez, Catalina Donoso, Angelo Lucero y Felipe Ralde.
 
-### Integrantes
-
-- Catalina Armijo
-- Valentina Benítez
-- Catalina Donoso
-- Angelo Lucero
-- Felipe Ralde
-
----
-
-## 1. Descripción del proyecto
-
-Este repositorio contiene el desarrollo del caso integrador 
-Bebidas del Maipo S.A., orientado al análisis de calidad, 
-pronóstico de demanda, planificación de producción e inventario 
-y posterior secuenciamiento de operaciones.
-
-Las entregas se encuentran vinculadas mediante parámetros y 
-resultados generados computacionalmente, permitiendo mantener 
-la trazabilidad de las decisiones adoptadas.
-
----
-
-## 2. Estructura del repositorio
+Un solo comando encadena las tres entregas del caso. Mide la calidad, pronostica la demanda, planifica 13 semanas,
+programa la semana 12 hora por hora y corrige el plan con lo que el programa enseñó.
 
 ```text
-GO-Grupo-2/
-│
-├── Entrega 1/
-├── Entrega 2/
-├── RETRO_1/
-├── datos/
-└── README.md
+calidad  →  pronóstico  →  plan de 13 semanas  →  programa de la semana 12  →  plan corregido
 ```
 
-| Carpeta | Contenido |
+- **¿Buscas un número?** Todas las cifras citables están en [`resultados/cifras_informe.md`](resultados/cifras_informe.md), cada una con el archivo de donde sale.
+- **¿Buscas algo de la pauta de la Entrega Final?** [`Entrega 3/README.md`](Entrega%203/README.md) dice en qué archivo está cada punto.
+
+## 1. Cómo correrlo
+
+Se necesita **Python 3.11 o superior**. En Linux se probó la corrida completa con 3.13 y las pruebas automáticas con 3.11, 3.12, 3.13 y
+3.14. Los dos solvers, CBC y HiGHS, vienen dentro de los paquetes de Python: no hay que instalar nada más ni tener licencia.
+
+Desde la carpeta del proyecto, la primera vez se crea el entorno y se instalan las versiones exactas:
+
+```powershell
+# Windows
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+```bash
+# Mac o Linux
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Y después, el comando único:
+
+```powershell
+.venv\Scripts\python main.py        # Windows
+```
+
+```bash
+.venv/bin/python main.py            # Mac o Linux
+```
+
+Demora unos 15 minutos en un computador de dos núcleos. Al final aparece `Listo.` y todo queda en `resultados/`.
+No usa internet, no pide datos y no hay que mover ni editar ningún archivo.
+
+| Si quieres… | Comando |
 |---|---|
-| `Entrega 1/` | Desarrollo original de calidad y pronóstico. |
-| `RETRO_1/` | Correcciones y parámetros actualizados de la Entrega 1. |
-| `Entrega 2/` | Modelo de planificación de producción e inventario. |
-| `datos/` | Archivos originales del caso integrador. |
+| Correr todo | `python main.py` |
+| Repetir solo unas etapas, usando lo que ya está en `resultados/` | `python main.py --etapas 4 5` |
+| Probar otra configuración | `python main.py --config config/otra.yaml` |
+| Correr las pruebas automáticas (medio minuto) | `python -m pytest` |
 
----
+## 2. Qué hace cada etapa y qué deja
 
-## 3. Entrega 1 — Calidad y pronóstico
+Cada etapa lee lo que guardó la anterior. Los resultados ya vienen generados en el repositorio.
 
-El análisis se divide en tres etapas:
+| Etapa | Qué hace | Qué le pasa a la siguiente | Carpeta |
+|---|---|---|---|
+| 0. Datos | Revisa que los nueve CSV estén completos y sean los originales | Tablas revisadas | `0_registro` |
+| 1. Calidad | Cartas X̄–R y p, capacidad por fase y turno, costo del sobrellenado | Merma por línea y sobrellenado por formato | `1_calidad` |
+| 2. Pronóstico | Ocho ventanas de validación, siete modelos por SKU, tres métodos de reconciliación, auditoría de σ̂ | 117 filas: demanda, σ̂, merma y litros por SKU y semana | `2_pronostico` |
+| 3. Plan | Modelo de lotes de 13 semanas, regla lote por lote, sensibilidad, jarabe inicial | Programa congelado de la semana 12 y plan completo | `3_plan` |
+| 4. Programa | EDD, WSPT, ATCS y campañas contra el método exacto; carta Gantt; pedido urgente | Horas de limpieza que la semana 12 exige de verdad | `4_programa` |
+| 5. Cierre | Compara plan y programa, vuelve a resolver el plan con las limpiezas reales y mide cuánto costaba la diferencia | Plan corregido, respuestas a la gerencia y acciones por impacto | `5_cierre` |
 
-- **Parte A:** Control estadístico de procesos, capacidad, 
-  calidad por atributos y cuantificación económica del 
-  sobrellenado.
-- **Parte B:** Diagnóstico y pronóstico de demanda de los 
-  nueve SKU, tratamiento de ventas censuradas, validación 
-  temporal y reconciliación jerárquica.
-- **Parte C:** Consolidación de parámetros utilizados como 
-  entrada para la Entrega 2.
+En `resultados/0_registro/` queda el respaldo de la corrida:
 
----
+- `registro_etapas.csv`: qué etapa corrió, cuánto demoró y si terminó bien.
+- `registro_corridas.csv`: cada modelo resuelto, con semilla, límite de tiempo, estado, objetivo, cota, brecha y tiempo.
+- `registro_controles.csv`: cada comprobación automática y su resultado, más los avisos.
+- `config_usada.yaml` y `entorno.txt`: la configuración y las versiones con que se corrió.
 
-## 4. Correcciones de la Entrega 1
+## 3. Cómo se revisa que esté bien
 
-La carpeta `RETRO_1/` contiene las modificaciones realizadas 
-a partir de la retroalimentación docente.
+El programa **se detiene** si una comprobación obligatoria no se cumple. Muestra `SE DETUVO:` con el motivo y termina con código de error 1.
 
-Las principales correcciones corresponden a:
+- **El plan** lo revisa `src/u3_plan/verificador.py`, que vuelve a calcular cada restricción y el costo desde las cantidades, sin usar el solver.
+- **El programa** lo revisa `src/u4_programa/verificador.py`, que lee la carta Gantt ya terminada. Comprueba que nada se solape, que cada limpieza sea la de la matriz asimétrica, que todo quepa en los turnos y que esté todo el volumen. También recalcula ∑w·T, Cmáx y horas extra.
+- **La semana 12 se resuelve dos veces** con métodos distintos: programación dinámica y un modelo entero con restricciones disyuntivas. Deben dar el mismo costo.
+- **El plan corregido** pasa por los mismos dos verificadores, con su propia semana 12. En `semana_12_corregida_optimo.csv` queda escrito cuánto podría mejorar ese programa, a lo más.
+- **El pronóstico** se prueba cambiando las ventas futuras por números absurdos. Ningún pronóstico debe moverse.
+- **Las pruebas** de `tests/` rompen planes y programas a propósito, para confirmar que los verificadores los rechazan.
 
-- Revisión del cálculo de capacidad del proceso en Fase II.
-- Evaluación de pronósticos mediante validación temporal anidada.
-- Análisis de sensibilidad de la incertidumbre de CIT-L05.
-- Diferenciación entre tasa de productos defectuosos y merma 
-  productiva.
-- Verificación de unidades y parámetros de sobrellenado.
-- Evaluación de cobertura de los intervalos de predicción.
-- Consolidación de la tabla de traspaso corregida.
+## 4. Solvers y semilla
 
-La Entrega 2 utiliza los parámetros actualizados de 
-`RETRO_1/tabla_traspaso_retro.csv`, conservando la versión 
-original de la Entrega 1 para efectos de trazabilidad.
+| | CBC (PuLP) | HiGHS (highspy) |
+|---|---|---|
+| Para qué | Plan de la Entrega 2 | Sensibilidad, segunda revisión de la semana 12 y plan corregido |
+| Cuándo se detiene | Al llegar a 13.795 nodos | Al llegar a la brecha pedida: 0,2 % o 0,3 % en los planes, casi cero en la semana 12 |
+| Hilos | 1 | 1 por modelo; dos modelos a la vez |
+| Semilla | 2026 | 2026 |
 
----
+Los dos se detienen por **nodos o brecha y no por tiempo**. Así el resultado no depende de la velocidad del computador.
+Hay un tope de seguridad de 1.800 segundos por modelo; si alguna corrida lo toca, queda escrito en el registro.
 
-## 5. Entrega 2 — Planificación de producción e inventario
+En otro sistema operativo, CBC puede recorrer sus nodos en otro orden y llegar a otro plan de costo parecido. Y en un Mac con procesador
+Apple (M1 en adelante) puede no correr, porque PuLP lo trae para procesadores Intel y necesita Rosetta. En esos casos el programa usa la
+copia del plan que ya entregamos (`config/plan_entrega_2.csv`), la verifica igual y deja un aviso. Así la semana 12 que se programa
+siempre es la que se congeló en la Entrega 2.
 
-Se desarrolla un modelo de programación lineal entera mixta 
-(MIP) para determinar un plan de producción de nueve SKU 
-durante un horizonte de 13 semanas, considerando dos líneas 
-de envasado y una mezcladora compartida.
+## 5. Supuestos nuestros
 
-### Parte A — Formulación matemática
+El caso no trae estos datos. Todos se cambian en `config/config.yaml`, sin tocar el código.
 
-- Balance de inventario y atrasos.
-- Activación de producción y determinación de Big M.
-- Capacidad de envasado y mezcla.
-- Stock de seguridad.
-- Horas extraordinarias.
-- Lotes mínimos y lead time de jarabe.
-- Restricción de fin de horizonte.
-- Compromisos de producción de la semana 12.
-- Función objetivo de minimización de costos.
+| Supuesto | Por qué | Dónde se cambia |
+|---|---|---|
+| La semana 1 parte sin jarabe | El caso no informa jarabe inicial | `plan.jarabe_inicial_L` |
+| La hora extra de L1 cuesta lo mismo que la de L2 | El caso solo trae la tarifa de L2 y de mezcla | `plan.factor_tarifa_extra_L1` |
+| Quedar una caja bajo el stock de seguridad cuesta $1.400 por semana, igual que atrasarla | El caso no pone precio a usar la reserva | `plan.penalizacion_deficit_reserva` |
+| Al cierre queda una semana de demanda en bodega (media semana en néctares) | Evita vaciar la bodega justo antes del verano | `plan.cobertura_terminal` |
+| Las horas de la semana se reparten en turnos de lunes a viernes, desde las 08:00 | El caso da horas por semana, no turnos; el código revisa que sumen lo mismo | `programa.calendario` |
+| El lunes de la semana 12 las líneas están listas para el primer trabajo | El caso no dice con qué producto quedaron; `estado_inicial.csv` muestra qué pasa en los otros casos | `programa.estado_inicial` |
+| Si cambian la familia y el formato a la vez, solo se cuenta la limpieza CIP | El caso no dice si se suman; el programa elegido evita esos cambios dobles cuando no cuesta más | `programa.sumar_formato_al_cip` |
+| Toda caja defectuosa se bota | El caso trae la tasa de defectuosas, no cuántas se recuperan | `calidad.fraccion_defectuosas_que_se_bota` |
+| Quien no le cree al pronóstico usaría el promedio de 13 semanas o el año anterior, durante cuatro semanas | Es un escenario, para ponerle precio a la segunda queja. Se prueban cinco planes igual de buenos con cada número y se informa el rango | `pronostico.semanas_numero_propio`, `cierre.semanas_con_numero_propio`, `cierre.planes_por_numero` |
 
-### Parte B — Resolución y análisis
+## 6. Qué se corrigió
 
-- Resolución del modelo mediante PuLP y CBC.
-- Verificación independiente de factibilidad.
-- Comparación con políticas heurísticas de referencia.
-- Evaluación del efecto de fin de horizonte.
-- Análisis de sensibilidad de capacidad de mezcla, nivel 
-  de servicio y penalización por atraso.
-- Evaluación de la incertidumbre de CIT-L05.
-- Cuadro de mando de indicadores operacionales y económicos.
-- Comparación de costos marginales de horas extra, 
-  inventario y atrasos.
+**De la Entrega 1**
+- La capacidad se calcula por fase y por turno con el mismo código que genera la tabla publicada.
+- La σ̂ de CIT-L05 a 4 y 9 semanas estaba inflada por una sola venta extrema (semana 118). Se audita en código y queda el antes y el después.
+- La tasa de defectuosas y la merma van en columnas separadas.
 
-### Parte C — Traspaso a la Entrega Final
+**De la Entrega 2**
+- El método de reconciliación se elige solo con ventanas internas. Las tres ventanas externas se usan únicamente para informar el error.
+- Las limpiezas de la mezcladora se cuentan una a una, incluidas las que caen entre una semana y la siguiente.
+- La factibilidad del programa congelado se revisa y se guarda antes de secuenciarlo.
+- El plan en sí no cambió: el código reproduce las mismas cantidades y el mismo costo que informamos.
+- Antes había un notebook por entrega. Ahora todo corre encadenado con un comando.
 
-Consolidación y verificación del programa congelado de 
-producción de la semana 12, correspondiente al 14 de diciembre 
-de 2026.
+## 7. Punto por confirmar
 
-El programa incorpora:
+La retroalimentación de la Entrega 2 pide respaldar **81.490,9 litros** de jarabe disponibles en la semana 1. Ese número no está en
+los datos del caso ni en nuestros resultados, así que no lo usamos como dato. Lo que sí hacemos es medir cuánto valdría: en
+`resultados/3_plan/escenarios_jarabe_inicial.csv` está el plan resuelto con cero litros, con lo justo para no atrasar la semana 1,
+con esa cifra y sin tope.
 
-- Cantidades brutas y vendibles por SKU.
-- Asignación de líneas de envasado.
-- Horas de procesamiento y preparación.
-- Disponibilidad de jarabe.
-- Compromisos de producción.
-- Capacidad regular y extraordinaria.
+## 8. Cómo está ordenado
 
-Estos resultados constituyen los insumos para el 
-secuenciamiento detallado de la Entrega Final.
+```text
+main.py                 único punto de entrada
+config/config.yaml      todo lo que se puede cambiar
+datos/                  los nueve CSV del caso, sin modificar
+src/
+  comun/                configuración, datos, registro, solvers y estilo de las figuras
+  u1_calidad/           control, capacidad y pérdidas
+  u2_pronostico/        censura, modelos, validación, jerarquía, intervalos y traspaso
+  u3_plan/              parámetros, modelo, verificador, heurística, sensibilidad y jarabe inicial
+  u4_programa/          trabajos, turnos, reglas, método exacto, horas extra, modelo disyuntivo, urgente y verificador
+  u5_cierre/            plan corregido, costo real, desconexión, dos planes y recomendaciones
+tests/                  pruebas automáticas
+resultados/             lo genera main.py; no se edita a mano
+Entrega 1/  RETRO_1/  Entrega 2/     lo que ya entregamos, sin cambios
+Entrega 3/              guía de la Entrega Final
+```
 
----
+En cada carpeta `u…` hay un `etapa.py` que muestra el orden de los pasos: es el mejor lugar para empezar a leer. `cifras.py` anota los
+números citables y `figuras.py` dibuja. El resto son los cálculos.
 
-## 6. Integridad y trazabilidad
+Las carpetas `Entrega 1`, `RETRO_1` y `Entrega 2` se conservan como respaldo de lo evaluado. **No hace falta ejecutar sus notebooks:**
+`main.py` rehace esos cálculos y comprueba que coincidan con `RETRO_1/tabla_traspaso_retro.csv` y con el programa congelado de la semana 12.
 
-El modelo incorpora verificaciones de los parámetros 
-heredados, consistencia de unidades y factibilidad de 
-las soluciones.
+## 9. Para probar otra cosa
 
-Se registran los principales indicadores de resolución:
+1. Copia `config/config.yaml` con otro nombre y cambia ahí `rutas.resultados`, por ejemplo a `resultados_prueba`. Así no se pisa lo oficial.
+2. Cambia lo que quieras: el pedido urgente, los turnos, el jarabe inicial, un costo.
+3. Corre `python main.py --config config/otra.yaml`.
 
-- Valor de la función objetivo.
-- Cota inferior.
-- Brecha de optimalidad.
-- Tiempo de resolución.
-- Estado de terminación del solver.
-- Configuración y semillas utilizadas.
-- Incumplimientos detectados por el verificador.
+Si modificas los CSV de `datos/`, el programa lo detecta y se detiene. Para hacerlo a propósito, pon `exigir_datos_originales: false`.
 
-Las soluciones cuya optimalidad global no ha sido demostrada 
-se reportan como soluciones factibles, sin atribuirles una 
-condición de optimalidad no verificada.
+## 10. Uso de inteligencia artificial
 
-Se conserva la separación entre datos originales, parámetros 
-corregidos y resultados de planificación para facilitar la 
-revisión de las decisiones metodológicas y computacionales.
-
----
-
-## 7. Acceso a las entregas
-
-- [Entrega 1](./Entrega%201/)
-- [Correcciones de la Entrega 1](./RETRO_1/)
-- [Entrega 2](./Entrega%202/)
-- [Datos originales](./datos/)
+Este código se programó, revisó y documentó con apoyo de Claude (Anthropic), a partir de nuestros notebooks de las Entregas 1 y 2 y de
+nuestro primer programa de la semana 12. El grupo responde por las decisiones de modelado, los supuestos y las conclusiones.
