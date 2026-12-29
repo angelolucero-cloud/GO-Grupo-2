@@ -13,7 +13,8 @@ programa la semana 12 hora por hora y corrige el plan con lo que el programa ens
 calidad  →  pronóstico  →  plan de 13 semanas  →  programa de la semana 12  →  plan corregido
 ```
 
-- **¿Buscas un número?** Todas las cifras citables están en [`resultados/cifras_informe.md`](resultados/cifras_informe.md), cada una con el archivo de donde sale.
+- **¿Quieres ver los resultados sin correr nada?** Las tablas y cifras están en el cuaderno [`Entrega_3_Secuenciamiento (2).ipynb`](Entrega_3_Secuenciamiento%20%282%29.ipynb), ya ejecutado.
+- **¿Buscas un número?** `main.py` deja todas las cifras citables en `resultados/cifras_informe.md`, cada una con el archivo de donde sale. También están al final del cuaderno.
 - **¿Buscas algo de la pauta de la Entrega Final?** la sección 11 dice cómo se clasifica el problema y en qué archivo está cada punto.
 
 ## 1. Cómo correrlo
@@ -60,7 +61,7 @@ No usa internet, no pide datos y no hay que mover ni editar ningún archivo.
 
 ## 2. Qué hace cada etapa y qué deja
 
-Cada etapa lee lo que guardó la anterior. Los resultados ya vienen generados en el repositorio.
+Cada etapa lee lo que guardó la anterior. Todo queda en `resultados/`, y el cuaderno muestra las figuras y tablas principales.
 
 | Etapa | Qué hace | Qué le pasa a la siguiente | Carpeta |
 |---|---|---|---|
@@ -148,6 +149,7 @@ con esa cifra y sin tope.
 ```text
 Entrega 3/                esta carpeta
   main.py                 único punto de entrada
+  Entrega_3_Secuenciamiento (2).ipynb     todo el código en un solo archivo, con sus resultados
   config/config.yaml      todo lo que se puede cambiar
   src/
     comun/                configuración, datos, registro, solvers y estilo de las figuras
